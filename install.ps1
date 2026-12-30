@@ -3,14 +3,29 @@ $ErrorActionPreference = "Stop"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $TargetRoot = if ($env:AGY_CONFIG_DIR) { $env:AGY_CONFIG_DIR } else { Join-Path $env:USERPROFILE ".gemini\config" }
 
-# 1. Check Node.js >= 22.16
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
-  Write-Warning "Node.js not found. Install Node.js >= 22.16 (v24+ recommended) for local-codegraph & safety hook."
-} else {
+function Test-NodeReady {
+  if (-not (Get-Command node -ErrorAction SilentlyContinue)) { return $false }
   $ver = (node -p "process.versions.node").Split('.')
-  if ([int]$ver[0] -lt 22 -or ([int]$ver[0] -eq 22 -and [int]$ver[1] -lt 16)) {
-    Write-Warning "Node.js $(node --version) detected. local-codegraph requires >= v22.16.0 (built-in node:sqlite)."
+  return ([int]$ver[0] -gt 22) -or ([int]$ver[0] -eq 22 -and [int]$ver[1] -ge 16)
+}
+
+# 1. Auto-install Node.js 24 LTS if missing or < 22.16
+if (-not (Test-NodeReady)) {
+  Write-Host "Installing Node.js 24 LTS (required for local-codegraph & safety hook)..." -ForegroundColor Yellow
+  if (Get-Command winget -ErrorAction SilentlyContinue) {
+    winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements --silent
+    $machinePath = [Environment]::GetEnvironmentVariable("Path", "Machine")
+    $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+    $env:PATH = "$machinePath;$userPath"
+  } else {
+    Write-Warning "winget not found. Please install Node.js >= 22.16 from https://nodejs.org/"
   }
+}
+
+if (Test-NodeReady) {
+  Write-Host "[OK] Node.js $(node --version) ready" -ForegroundColor Green
+} else {
+  Write-Warning "Node.js >= 22.16 not detected in PATH yet. Restart terminal after Node install if needed."
 }
 
 # 2. Ensure target folders exist

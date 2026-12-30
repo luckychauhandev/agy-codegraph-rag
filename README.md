@@ -46,8 +46,8 @@ AI coding agents burn 40%–60% of their tokens running repeated `grep` searches
 
 ## Prerequisites
 
-- **Node.js `>= 22.16`** (Node `v24+` recommended — uses built-in `node:sqlite` + FTS5)
-- **Git** (optional, enables `git_fast` incremental sync)
+- **Zero manual setup:** `install.ps1` / `install.sh` automatically installs **Node.js 24** (via `winget` on Windows, `apt`/`dnf`/`yum`/`apk` on Linux, `brew` on macOS) if Node.js `>= 22.16` is missing.
+- **Git** (optional — enables `git_fast` incremental sync; installer also works without `git`).
 
 ---
 
