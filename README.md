@@ -51,20 +51,24 @@ AI coding agents burn 40%–60% of their tokens running repeated `grep` searches
 
 ---
 
-## Quick Install
+## Quick Install (1-Line Command)
 
 ### Windows (PowerShell)
 ```powershell
-git clone https://github.com/luckychauhandev/agy-codegraph-rag.git
-cd agy-codegraph-rag
-.\install.ps1
+irm https://raw.githubusercontent.com/luckychauhandev/agy-codegraph-rag/main/setup.ps1 | iex
 ```
 
 ### macOS / Linux
 ```bash
+curl -fsSL https://raw.githubusercontent.com/luckychauhandev/agy-codegraph-rag/main/setup.sh | bash
+```
+
+### Manual Clone (Alternative)
+```bash
 git clone https://github.com/luckychauhandev/agy-codegraph-rag.git
 cd agy-codegraph-rag
-chmod +x install.sh && ./install.sh
+# Windows: .\install.ps1
+# macOS/Linux: chmod +x install.sh && ./install.sh
 ```
 
 Then **restart Antigravity** (or reload MCP servers). Your existing unrelated plugins and configs are preserved.
