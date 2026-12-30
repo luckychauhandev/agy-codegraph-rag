@@ -1,0 +1,4 @@
+{
+  "name": "local-codegraph",
+  "description": "Global zero-dependency code-graph + offline FTS5 RAG MCP server (React, Next.js, Angular, Vue, Svelte, CSS/SCSS/LESS, HTML, Laravel Blade, PHP, Java/Spring, JS/TS, Python, Go, Rust, C#, Kotlin, Ruby, SQL). Reduces token usage by serving targeted routes, components, callers, and snippets."
+}
